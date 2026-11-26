@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <style>
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .todo-container {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .todo-list {
+            list-style: none;
+            padding: 0;
+        }
+        .todo-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+        }
+        .todo-list button {
+            margin-left: 10px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+        <h1>To-Do List</h1>
+        <input type="text" id="todo-input" placeholder="Aggiungi una nuova attività">
+        <button id="add-btn">Aggiungi</button>
+        <ul id="todo-list" class="todo-list"></ul>
+    </div>
+    <script>
+        const input = document.getElementById('todo-input');
+        const addBtn = document.getElementById('add-btn');
+        const todoList = document.getElementById('todo-list');
+
+        function creaElementoTodo(text) {
+            const li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = text;
+            span.style.cursor = 'pointer';
+
+            // Segna come completata al click
+            span.addEventListener('click', () => {
+                span.classList.toggle('completed');
+            });
+
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = 'Rimuovi';
+            removeBtn.addEventListener('click', () => {
+                li.remove();
+            });
+
+            li.appendChild(span);
+            li.appendChild(removeBtn);
+            return li;
+        }
+
+        addBtn.addEventListener('click', () => {
+            const value = input.value.trim();
+            if (value) {
+                const li = creaElementoTodo(value);
+                todoList.appendChild(li);
+                input.value = '';
+                input.focus();
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                addBtn.click();
+            }
+        });
+    </script>  
+  </body>
+</html>

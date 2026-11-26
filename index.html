@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .todo-container {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .todo-list {
+            list-style: none;
+            padding: 0;
+        }
+        .todo-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 0;
+        }
+        .todo-list button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-container">
+        <h1>To-Do List</h1>
+        <input type="text" id="todo-input" placeholder="Aggiungi una nuova attività">
+        <button id="add-btn">Aggiungi</button>
+        <ul id="todo-list" class="todo-list"></ul>
+    </div>
+    <script>
+        // Domande di ripasso e esercizi pratici su array e metodi di array in JavaScript:
+
+        // 1. Qual è la differenza tra i metodi .map(), .filter() e .forEach()? 
+        //    - .map() crea un nuovo array con i risultati della chiamata a una funzione su ogni elemento dell'array originale.
+        //    - .filter() crea un nuovo array con tutti gli elementi che soddisfano una condizione specificata in una funzione.
+        //    - .forEach() esegue una funzione su ogni elemento dell'array, ma non restituisce un nuovo array.
+        //    Esempio:  
+        const numeri = [1, 2, 3, 4, 5];
+        const quadrati = numeri.map(num => num * num); // [1, 4, 9, 16, 25]
+        const pari = numeri.filter(num => num % 2 === 0); // [2, 4]
+        numeri.forEach(num => console.log(num)); // stampa 1, 2, 3, 4, 5
+        // 2. Come puoi sommare tutti gli elementi di un array di numeri?
+        //    Puoi usare il metodo .reduce() per sommare tutti gli elementi di un array.
+        const somma = numeri.reduce((acc, num) => acc + num, 0); // 15
+        // 3. Come puoi trovare il primo elemento di un array che soddisfa una certa condizione?
+        //    Puoi usare il metodo .find() per trovare il primo elemento che soddisfa
+        //    una condizione specificata in una funzione.   
+        const primoPari = numeri.find(num => num % 2 === 0); // 2
+        // 4. Come puoi verificare se almeno un elemento di un array rispetta una condizione?
+        //    Puoi usare il metodo .some() per verificare se almeno un elemento dell'array
+        //    soddisfa una condizione specificata in una funzione.
+        const haPari = numeri.some(num => num % 2 === 0); // true
+        // 5. Come puoi trasformare un array di stringhe in un'unica stringa separata da virgole?
+        //    Puoi usare il metodo .join() per unire gli elementi di un array
+        //    in una singola stringa, separandoli con una virgola.
+        const frutti = ['mela', 'banana', 'ciliegia'];
+        const fruttiStringa = frutti.join(', '); // "mela, banana, ciliegia"
+        // 6. Qual è la differenza tra .find() e .filter()?
+        //    - .find() restituisce il primo elemento che soddisfa la condizione specificata,
+        //      mentre .filter() restituisce un nuovo array con tutti gli elementi che soddisfano la condizione.
+        //    - .find() restituisce un singolo elemento, mentre .filter() restit
+        //      un array di elementi.
+        // 7. Come puoi verificare se tutti gli elementi di un array sono maggiori di un certo valore?
+        //    Puoi usare il metodo .every() per verificare se tutti gli elementi dell
+        //    array soddisfano una condizione specificata in una funzione.
+        const tuttiMaggioriDiDieci = numeri.every(num => num > 10); // false
+        // 8. Come puoi ordinare un array di numeri in ordine crescente?
+        //    Puoi usare il metodo .sort() per ordinare un array di numeri
+        const numeriOrdinati = numeri.sort((a, b) => a - b); // [1, 2, 3, 4, 5]
+        // 9. Come puoi ordinare un array di oggetti in base a una proprietà numerica?
+        //    Puoi usare il metodo .sort() con una funzione di confronto che confronta
+        //    la proprietà numerica degli oggetti.
+        const persone1 = [
+            { nome: "Luca", eta: 25 },
+            { nome: "Anna", eta: 30 },
+            { nome: "Marco", eta: 40 }
+        ];
+        const personeOrdinati = persone1.sort((a, b) => a.eta - b.eta);
+        // personeOrdinati ora è un array di oggetti ordinati per età:
+        // [
+        //   { nome: "Luca", eta: 25 },
+        //   { nome: "Anna", eta: 30 },
+        //   { nome: "Marco", eta: 40 }
+        // ]
+        // 10. Come puoi ottenere un sotto-array di un array originale?
+        //     Puoi usare il metodo .slice() per ottenere un sotto-array di un array
+        //     originale, specificando l'indice di inizio e l'indice di fine.
+        const sottoArray = numeri.slice(1, 3); // [2, 3]
+        // 11. Come puoi rimuovere un elemento specifico da un array?
+        //     Puoi usare il metodo .splice() per rimuovere un elemento specifico
+        //     da un array, specificando l'indice dell'elemento da rimuovere e il numero di elementi da rimuovere.
+        const arrayConRimozione = [...numeri]; // Creiamo una copia dell'array originale
+        arrayConRimozione.splice(2, 1); // Rimuove l'
+        // elemento all'indice 2 (il terzo elemento) dall'array
+        // arrayConRimozione ora è [1, 2, 4, 5]
+        // 12. Come puoi verificare se un array contiene un certo elemento?
+        //     Puoi usare il metodo .includes() per verificare se un array contiene un certo elemento.
+        const contieneTre = numeri.includes(3); // true
+        // 13. Come puoi ottenere l'indice di un elemento in un array?
+        //     Puoi usare il metodo .indexOf() per ottenere l'indice del primo elemento
+        //     che corrisponde a un certo valore.
+        const indiceDiTre = numeri.indexOf(3); // 2
+
+        // Esempi di utilizzo:  
+        // - .map() per trasformare un array di numeri in un array dei loro quadrati.
+        // - .filter() per ottenere un array di numeri pari da un array di numeri.
+        // - .forEach() per stampare ogni numero di un array.
+        // Esempi di domande pratiche:
+        // 1. Come puoi trasformare un array di numeri in un array dei loro quadrati?
+        // 2. Scrivi un esempio di utilizzo del metodo .reduce() per sommare tutti i numeri di un array.
+        // 3. Come puoi trovare il primo elemento di un array che soddisfa una certa condizione?
+        // 4. Quale metodo useresti per verificare se almeno un elemento di un array rispetta una condizione?
+        // 5. Scrivi una funzione che, dato un array di numeri, restituisce un nuovo array con solo i numeri pari.
+        // 6. Come puoi trasformare un array di stringhe in un'unica stringa separata da virgole?
+        // 7. Qual è la differenza tra .find() e .filter()?
+        // 8. Esercizio: Dato l'array ['a', 'b', 'c', 'd'], come puoi ottenere ['b', 'c'] usando i metodi degli array?
+        // 9. Come puoi verificare se tutti gli elementi di un array sono maggiori di 10?
+        // 10. Scrivi un esempio pratico di utilizzo di .sort() per ordinare un array di oggetti in base a una proprietà numerica.
+
+        // Esempio di array di oggetti
+        const persone = [
+            { nome: "Luca", eta: 25 },
+            { nome: "Anna", eta: 30 },
+            { nome: "Luca", eta: 25 },
+            { nome: "Marco", eta: 40 }
+        ];
+
+        // Mostra la lista di persone
+        const lista = document.getElementById('lista-persone');
+        persone.forEach((persona, index) => {
+            const li = document.createElement('li');
+            li.textContent = `${persona.nome}, ${persona.eta} anni`;
+            li.addEventListener('click', () => {
+                const uguali = trovaOggettiUguali(persone, persona);
+                alert(`Trovati ${uguali.length} oggetti uguali:\n` +
+                    uguali.map(p => `${p.nome}, ${p.eta} anni`).join('\n'));
+            });
+            lista.appendChild(li);
+        });
+
+        // Funzione che trova tutti gli oggetti uguali all'oggetto cliccato
+        function trovaOggettiUguali(array, oggetto) {
+            return array.filter(item =>
+                JSON.stringify(item) === JSON.stringify(oggetto)
+            );
+        }
+
+        // --- To-Do List Logic ---
+    </script>
+</body>
+</html>
